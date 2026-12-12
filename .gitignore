@@ -1,0 +1,38 @@
+# Inputs that must not be redistributed. Place them here for a local run;
+# git will not pick them up. See README.md for where to get each one.
+
+# PIAAC public-use files (OECD; not redistributable)
+data/raw/prg*
+
+# OECD Risks that Matter microdata, questionnaires and archives (on request from the OECD)
+data/OECD_RTM_*/
+data/OECD_RTM_*.zip
+*.dta
+*.sav
+*.parquet
+*.rds
+
+# Downloaded automatically by the scripts on first run
+data/raw/AIOE_DataAppendix.xlsx
+data/raw/eurostat_lfsa_eisn2.csv
+data/processed/aioe_isco08.csv
+data/processed/aioe_isco08_2digit.csv
+
+# Created by scripts/utils.py; nothing is written to it
+output/
+
+# Written by scripts/compare_epl_versions.py
+validation/epl_version_comparison.txt
+
+# Drafts and notes
+*.docx
+NOTES.md
+
+# Environment
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+*.code-workspace
+.DS_Store
+Thumbs.db

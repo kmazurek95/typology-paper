@@ -1,0 +1,43 @@
+AIOE LOO Jackknife — Verification Log
+Run: 2026-12-04T14:46:41
+Source script: scripts/03c_loo_aioe.py
+Reference: validation/aioe_leave_one_out.md (revised 2026-11-23)
+
+──────────────────────────────────────────────────────────────────────
+Baseline replication (full 21-country sample)
+──────────────────────────────────────────────────────────────────────
+  [PASS] baseline Pearson r: published=0.7120, computed=0.7120, |Δ|=0.000013
+  [PASS] baseline Spearman ρ: published=0.7130, computed=0.7130, |Δ|=0.000013
+  [PASS] baseline p-value: published=0.0003, computed=0.0003, |Δ|=0.000000
+
+──────────────────────────────────────────────────────────────────────
+Tail-anchor replication
+──────────────────────────────────────────────────────────────────────
+  [PASS] ESP-dropped r (largest +Δ): published=0.7725, computed=0.7725, |Δ|=0.000044
+  [PASS] HUN-dropped r (CHE and HUN have the largest −Δ): published=0.6720, computed=0.6720, |Δ|=0.000001
+
+──────────────────────────────────────────────────────────────────────
+LOO summary-statistic replication
+──────────────────────────────────────────────────────────────────────
+  [PASS] mean LOO r: published=0.7120, computed=0.7120, |Δ|=0.000011
+  [PASS] SD LOO r (ddof=0, matches published): published=0.0243, computed=0.0243, |Δ|=0.000005
+
+──────────────────────────────────────────────────────────────────────
+Cell-by-cell diff against validation/aioe_leave_one_out.md
+──────────────────────────────────────────────────────────────────────
+  [PASS] 21/21 rows match on both r and ρ to 4 decimal places
+
+──────────────────────────────────────────────────────────────────────
+'All 21 positive, p < .005 all, >= 19/21 at p < .001' check
+──────────────────────────────────────────────────────────────────────
+  All 21 r > 0:               True
+  Count with p < .001:        19/21  (expect >= 19)
+  Count with p < .005:        21/21  (expect 21)
+  Count with p < .05:         21/21
+  Max p_pearson observed:     0.001173 (dropped: HUN)
+
+======================================================================
+OVERALL: PASS
+======================================================================
+
+Note: any FAIL above means either pca_aioe_validation.csv has drifted since 2026-11-23 (re-run 03b_validate_aioe.py) or the published reference at validation/aioe_leave_one_out.md needs updating. Both are findings worth investigating before trusting downstream uses.

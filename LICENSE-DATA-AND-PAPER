@@ -1,0 +1,58 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Copyright (c) 2026 Kaleb Mazurek
+
+The following files are covered by this license, that is, consist solely of my
+own work product:
+
+- preprint
+- all figures (figures)
+- all files created by me (data/processed: all scores, typology cell
+  allocations, and summary statistics)
+
+All other data files contain third-party data and/or values derived from it, and
+so remain subject to the relevant terms. This applies to all files under
+data/raw, and to third-party values appearing in, or used to derive values in,
+files under data/processed. To that extent, these files are only covered by this
+license in respect of values added by me.
+
+Accordingly, all files under data/raw are excluded from the terms of the CC BY
+4.0 license, and remain subject to the terms set by their creator. As the PIAAC
+IDE file was downloaded from the IDE maintained by the OECD, it is subject to
+the terms quoted in README.md. When last checked (4 December 2026), no data
+usage terms were displayed for the NCES data.
+
+Relevant third parties:
+
+- OECD
+- Eurostat
+- US Bureau of Labor Statistics
+- E. W. Felten, M. Raj and R. Seamans (creators of the AIOE measure; scores not
+  included in this repository, but some derived values appear)
+
+All relevant sources, with terms of use and details of which files are affected,
+are given in README.md.
+
+I request that, for the purposes of CC BY 4.0 Section 3(a)(1)(A)(i), the
+relevant source or sources identified in README.md be attributed, in addition to
+me, for the preprint, the figures, and any files under data/processed containing
+third-party data or values derived from it. Users are therefore required to give
+the attribution specified under "Sources and dates of downloaded data". This is
+intended to satisfy the requirement to indicate a suitable way to credit the
+contributor, and is not intended to impose any further requirement.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to:
+
+  Share — copy and redistribute the material in any medium or format
+  Adapt — remix, transform, and build upon the material for any purpose,
+          including commercially
+
+Under the following terms:
+
+  Attribution — You must give appropriate credit, provide a link to the
+                license, and indicate if changes were made.
+
+No additional restrictions — You may not apply legal terms or technological
+measures that legally restrict others from doing anything the license permits.
