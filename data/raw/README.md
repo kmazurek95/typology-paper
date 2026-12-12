@@ -6,11 +6,11 @@ Data downloaded from other sources and read by the scripts. Only those permitted
 
 | File | Description | Read by |
 |---|---|---|
-| `oecd_epl_DSD_EPL-DF_EPL_all-versions_all-years_downloaded_2026-12-04.csv` | Strictness of employment protection, all versions and years, after 2026 revision by the OECD (accessed 4 December 2026) | `01_clean_epl.py`, `compare_epl_versions.py` |
-| `oecd_epl_v4.csv` | Strictness of employment protection, v4 (accessed April 2026, prior to 2026 revision) | `01_clean_epl.py` (with option `--source 2026-04`), `compare_epl_versions.py` |
+| `oecd_epl_DSD_EPL-DF_EPL_all-versions_all-years_downloaded_2026-12-04.csv` | Strictness of employment protection, all versions and years, after 2026 revision by the OECD (accessed 4 December 2026) | `01_clean_epl.py`, `compare_epl_versions.py`, `text_statistics.py` |
+| `oecd_epl_v4.csv` | Strictness of employment protection, v4 (accessed April 2026, prior to 2026 revision) | `01_clean_epl.py` (with option `--source 2026-04`), `compare_epl_versions.py`, `text_statistics.py` |
 | `estat_lfsi_pt_a_en.csv` | Percentage working part-time and on temporary contracts | `01_clean_epl.py` |
 | `isco_soc_crosswalk.xls` | Crosswalk between ISCO-08 and SOC 2010 | `03_crosswalk_aioe.py` |
-| `2022_RTM.xlsx` | OECD (2023), Main Findings from the 2022 OECD Risks that Matter Survey, Collected Statlinks, https://doi.org/10.1787/70aea928-en. Published country-level aggregates | `07_descriptive.py`, `sensitivity_cutpoints.py`, `compare_epl_versions.py` |
+| `2022_RTM.xlsx` | OECD (2023), Main Findings from the 2022 OECD Risks that Matter Survey, Collected Statlinks, https://doi.org/10.1787/70aea928-en. Published country-level aggregates | `07_descriptive.py`, `sensitivity_cutpoints.py`, `compare_epl_versions.py`, `text_statistics.py` |
 | `piaac_ide_cycle2_workuse_accessed_2026-11-23.xls` | PIAAC International Data Explorer, Cycle 2 means of skill use at work for all countries (accessed 23 November 2026). Published aggregate | `02_clean_piaac.py`, `compare_piaac_ide.py` |
 
 ## Files to be manually downloaded

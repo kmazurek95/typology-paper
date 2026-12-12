@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from openpyxl import load_workbook
+from scipy import stats
 
 from utils import EPL_FILES, PROCESSED_DIR, RAW_DIR, NAME_TO_ISO3, ISO2_TO_ISO3
 
@@ -276,6 +277,14 @@ check_equal("29 countries without data", typology_29 - set(emp["country_iso3"]),
 uk_year = int(emp.loc[emp["country_iso3"] == "GBR", "year"].max())
 check_equal("UK's latest year", uk_year, 2019)
 check_equal("years before 2023", 2023 - uk_year, 4)
+
+# ── 14. Correlation between the two axes (Section 5.1) ──────────────────────
+print("\n14. Section 5.1: correlation between the two axes (typology_positions.csv)")
+pos = pd.read_csv(PROCESSED_DIR / "typology_positions.csv")
+r_axes, p_axes = stats.pearsonr(pos["task_profile_pc1"], pos["dualization_gap"])
+check("r", r_axes, 0.19)
+check("p", p_axes, 0.33)
+check_equal("N", len(pos), 29)
 
 print(f"\n{sum(results)} of {len(results)} checks match; "
       f"{len(results) - sum(results)} mismatch(es).")

@@ -91,7 +91,7 @@ missing = [f for f in expected if not (RAW_DIR / f).exists()]
 if missing:
     sys.exit(f"{len(missing)} PIAAC public-use file(s) missing from {RAW_DIR}:\n"
              f"  {', '.join(missing)}\n"
-             'See "Reproducing the results" in README.md for where to get them.')
+             'See "Data to be manually downloaded" in README.md for where to get them.')
 
 # ── Process each file ───────────────────────────────────────────────────────
 records = []

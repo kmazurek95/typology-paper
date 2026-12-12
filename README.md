@@ -19,26 +19,28 @@ scripts/ all scripts, to be run from top level
 data/raw/ some third-party data (those permitted for redistribution; see data/raw/README.md)
 data/processed/, all at country level and created by one of the scripts. In addition, there are 2 input files from Eurostat committed to the repository (data/processed/eurostat_emp_by_isco.csv and ..._gbr.csv), none of which is created by any script.
 figures/ Figure 1, Figure 2 and Figure A1
-validation/ table used as a benchmark by scripts/03c_loo_aioe.py
+validation/ table used as a benchmark by scripts/03c_loo_aioe.py; scripts/compare_epl_versions.py also writes validation/epl_version_comparison.txt here (gitignored)
 ```
 
 ## Installation
 
-All code was written and run under Python 3.12.
-
-At top level:
+All code was written and run under Python 3.12. For output identical to the committed files, create a virtual environment with Python 3.12 and install the exact package versions in `requirements-lock.txt`. In Windows PowerShell (5.1 or later), run these lines one at a time from the top level:
 
 ```
-pip install -r requirements.txt
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-lock.txt
+.venv\Scripts\Activate.ps1
 ```
 
-`requirements-lock.txt` gives all packages and versions installed.
+`requirements.txt` gives minimum versions only, as a looser alternative: `.venv\Scripts\python -m pip install -r requirements.txt`. With newer package versions, outputs may not match the committed files exactly.
+
+If PowerShell does not allow `Activate.ps1` to run, use `.venv\Scripts\python` in place of `python` in the commands below. On macOS or Linux, use `python3.12 -m venv .venv` and `.venv/bin/python` instead.
 
 ## Replication
 
 ### Using only files in this repository
 
-Country means of the three PIAAC skill-use indices, plus PC1, are in data/processed/task_profile.csv. Hence all values reported in the paper can be reproduced from data in this repository alone, with the exceptions of: the principal components analyses; the correlations with AIOE (requiring the AIOE scores, which `03_crosswalk_aioe.py` downloads); and the 56%-86% range reported in the Introduction (requiring the RTM).
+Country means of the three PIAAC skill-use indices, plus PC1, are in data/processed/task_profile.csv. Hence all values reported in the paper can be reproduced from data in this repository alone, with the exceptions of: the principal components analyses; the correlation with AIOE as computed by `03b_validate_aioe.py`, including the footnote 1 figure with the UK added (requiring the AIOE scores, which `03_crosswalk_aioe.py` downloads); and the 56%-86% range reported in the Introduction (requiring the RTM). `03c_loo_aioe.py` and `plot_aioe_validation.py` need no internet connection: they run from the committed `data/processed/pca_aioe_validation.csv`.
 
 All of these scripts should be run from the top directory.
 
@@ -57,6 +59,7 @@ Specifically:
 | Result | Script | File containing result |
 |---|---|---|
 | Countries' positions on each axis and allocation to cells | `01_clean_epl.py` and `05_merge_typology.py` | `data/processed/epl_gap.csv`, `data/processed/typology_positions.csv` |
+| Correlation between the two axes, Section 5.1 (r = 0.19, p = .33, N = 29) | `compare_epl_versions.py` (version B) | printed to screen and `validation/epl_version_comparison.txt` |
 | Appendix Table A1 | `appendix_table.py` | `data/processed/appendix_country_scores.csv` |
 | Figure 1 | `07_descriptive.py` | `figures/figure1_medians.png` and `.pdf` |
 | Figure 2 | `07_descriptive.py` | `figures/figure2_se.png` and `.pdf` |
@@ -96,7 +99,7 @@ python scripts/compare_epl_versions.py
 python scripts/text_statistics.py
 ```
 
-Note that `05_merge_typology.py` needs to be run before `03b_validate_aioe.py` (which requires `data/processed/typology_positions.csv`). Ideally all files in `data/processed` would be deleted before running the scripts.
+Note that `05_merge_typology.py` needs to be run before `03b_validate_aioe.py` (which requires `data/processed/typology_positions.csv`). The other files in `data/processed` can be deleted before running the scripts, to check that the scripts recreate them, except: `eurostat_emp_by_isco.csv` and `eurostat_emp_by_isco_gbr.csv`, which no script writes; `task_profile.csv` and `task_profile_nld_cycle1.csv`, unless the PIAAC files are present (only `02_clean_piaac.py` writes them); and `pca_aioe_validation.csv`, unless `03_crosswalk_aioe.py` can download the AIOE scores (only `03b_validate_aioe.py` writes it).
 
 In addition, as described above, running `03_crosswalk_aioe.py` will cause the AIOE data to be downloaded (and so requires an internet connection). Running `03b_validate_aioe.py` will cause data to be downloaded only if the flag `--download` is included.
 
