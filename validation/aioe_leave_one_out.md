@@ -35,12 +35,12 @@ Correlation of PIAAC task profile PC1 with employment-weighted mean Felten AIOE 
 - Minimum to maximum r: 0.6720 to 0.7725 (difference 0.101)
 - Mean: 0.7120
 - SD: 0.0243
-- All positive, and p < .005; all p < .001 except 2 (p approximately 0.0012: Hungary 0.001173, Switzerland 0.001165). So the statement in the text that all were p < .001 was an exaggeration, now amended following running `03c_loo_aioe.py`.
+- All positive, and p < .005; all p < .001 except 2 (p approximately 0.0012: Hungary 0.001173, Switzerland 0.001165). The text had stated that all were p < .001. These two values were p = .0012, not below .001, and the text was corrected after running `03c_loo_aioe.py`.
 
-As anticipated (see footnote in Section 3.1), Spain makes the largest difference. Its omission increases r to 0.77, indicating that it is an extreme case. This therefore does nothing to weaken the validation. It supports the explanation offered in the footnote, namely that its relatively large ICT-using service industries lead to a higher task-profile score than expected given its occupational employment distribution.
+As anticipated (see footnote in Section 3.1), Spain makes the largest difference. Its omission increases r to 0.77, indicating that it is an extreme case. This therefore does nothing to weaken the validation. It supports the explanation offered in the footnote: Spain owes its task-profile score to a high score on ICT use, and PIAAC records ICT use only for workers who use a computer or other digital device at work (OECD, 2024a).
 
 As also discussed there, the next highest is Sweden (r of 0.76 when omitted), for broadly the opposite reason, that is, a low task-profile score but high AIOE given the occupational distribution of its employment.
 
-The next highest are Hungary and Switzerland (r of 0.67 when omitted; 0.6723 for Switzerland and 0.6720 for Hungary). Hungary has the second lowest task profile (after Lithuania) and the lowest AIOE score. So although it is broadly in line with the overall relationship, it has a large effect as being at the bottom of both measures.
+Hungary and Switzerland give the lowest leave-one-out correlations (r of 0.67 when omitted; 0.6723 for Switzerland and 0.6720 for Hungary). Hungary has the second lowest task profile (after Lithuania) and the lowest AIOE score. So although it is broadly in line with the overall relationship, it has a large effect as being at the bottom of both measures.
 
 It can be seen that omission of any single country does not cause the sign or significance of the correlation to change.

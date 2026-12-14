@@ -7,8 +7,11 @@ own work product:
 
 - preprint
 - all figures (figures)
-- all files created by me (data/processed: all scores, typology cell
-  allocations, and summary statistics)
+
+The files under data/processed (all scores, typology cell allocations, and
+summary statistics) are also covered by this license, to the extent set out
+below, except data/processed/eurostat_emp_by_isco.csv and
+data/processed/eurostat_emp_by_isco_gbr.csv.
 
 All other data files contain third-party data and/or values derived from it, and
 so remain subject to the relevant terms. This applies to all files under
@@ -16,11 +19,12 @@ data/raw, and to third-party values appearing in, or used to derive values in,
 files under data/processed. To that extent, these files are only covered by this
 license in respect of values added by me.
 
-Accordingly, all files under data/raw are excluded from the terms of the CC BY
-4.0 license, and remain subject to the terms set by their creator. As the PIAAC
-IDE file was downloaded from the IDE maintained by the OECD, it is subject to
-the terms quoted in README.md. When last checked (4 December 2026), no data
-usage terms were displayed for the NCES data.
+Accordingly, all files under data/raw, and
+data/processed/eurostat_emp_by_isco.csv and
+data/processed/eurostat_emp_by_isco_gbr.csv, are excluded from the terms of the
+CC BY 4.0 license, and remain subject to the terms set by their creator. As the
+PIAAC IDE file was downloaded from the IDE maintained by the OECD, it is subject
+to the terms quoted in README.md.
 
 Relevant third parties:
 

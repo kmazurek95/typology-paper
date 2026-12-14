@@ -2,7 +2,7 @@
 
 Code and data accompanying the working paper "AI Exposure, Labor Market Dualization and Welfare Politics: A Typology of 29 OECD Countries" (Kaleb Mazurek, 2026).
 
-29 OECD countries are located along two dimensions. One dimension is the extent to which workers' jobs are exposed to displacement versus complementarity effects of AI, proxied by the first principal component of the three PIAAC Cycle 2 indices of skill use at work. The other dimension is the degree of labor market dualization, proxied by the difference between the strictness of employment protection for regular and temporary contracts (OECD EPL v4). Each dimension is split at the median, dividing the countries into 4 groups. Welfare preferences, as measured in the OECD Risks that Matter 2022 survey (published country-level aggregates), are compared across the 4 groups.
+29 OECD countries are located along two dimensions. One dimension is how intensively workers use ICT, numeracy and reading at work, measured by the first principal component of the three PIAAC Cycle 2 skill-use indices. The paper interprets it as a proxy for whether AI is more likely to displace or complement workers (see Sections 3.1 and 6.2). The other dimension is the degree of labor market dualization, proxied by the difference between the strictness of employment protection for regular and temporary contracts (OECD EPL v4). Each dimension is split at the median, dividing the countries into 4 groups. Welfare preferences, as measured in the OECD Risks that Matter 2022 survey (published country-level aggregates), are compared across the 4 groups.
 
 The code and data under tag `v1` correspond to the version of the paper currently available online.
 
@@ -40,7 +40,7 @@ If PowerShell does not allow `Activate.ps1` to run, use `.venv\Scripts\python` i
 
 ### Using only files in this repository
 
-Country means of the three PIAAC skill-use indices, plus PC1, are in data/processed/task_profile.csv. Hence all values reported in the paper can be reproduced from data in this repository alone, with the exceptions of: the principal components analyses; the correlation with AIOE as computed by `03b_validate_aioe.py`, including the footnote 1 figure with the UK added (requiring the AIOE scores, which `03_crosswalk_aioe.py` downloads); and the 56%-86% range reported in the Introduction (requiring the RTM). `03c_loo_aioe.py` and `plot_aioe_validation.py` need no internet connection: they run from the committed `data/processed/pca_aioe_validation.csv`.
+Country means of the three PIAAC skill-use indices, plus PC1, are in data/processed/task_profile.csv. Hence all values reported in the paper can be reproduced from data in this repository alone, with the exceptions of: the 31-country PCA in `02_clean_piaac.py` (requiring the PIAAC public-use files); the correlation with AIOE as computed by `03b_validate_aioe.py`, including the footnote 1 figure with the UK added (requiring the AIOE scores, which `03_crosswalk_aioe.py` downloads); and the 56%-86% range reported in the Introduction (requiring the RTM). `03c_loo_aioe.py` and `plot_aioe_validation.py` need no internet connection: they run from the committed `data/processed/pca_aioe_validation.csv`.
 
 All of these scripts should be run from the top directory.
 
@@ -71,7 +71,7 @@ Each of the following runs using only data committed to the repository, and outp
 
 - `pca_29_countries.py`: PCA using only the 29 countries in the typology (Appendix A.2)
 - `compare_piaac_ide.py` and `check_nld_cycle1.py`: check values for the Netherlands (Appendix A.1)
-- `compare_epl_versions.py` runs the typology using three variants of EPL: the revised version with values up to 2019 (used in the paper), the version downloaded in April 2026, again with values up to 2019, and the revised version with values up to 2023. It also outputs the results to `validation/epl_version_comparison.txt`.
+- `compare_epl_versions.py` runs the typology using three variants of EPL: the revised version with 2019 values (used in the paper), the version downloaded in April 2026, again with 2019 values, and the revised version with 2023 values. It also outputs the results to `validation/epl_version_comparison.txt`.
 - `text_statistics.py` outputs the values referred to in various points in the text, but not otherwise output by any script, namely: Abstract; 3.2; 5.1; 5.2; 6.1; Appendix A.1; footnote 1. In each case, the corresponding value in the paper is printed alongside.
 
 ### Including downloaded data
@@ -139,7 +139,7 @@ All of these files fall under terms prohibiting redistribution, so none would be
 | `pca_29_countries.py` | Verify that calculating the PCA using only the 29 countries gives the same values (to rounding) and cell allocations |
 | `compare_piaac_ide.py` | Check that values from the PIAAC International Data Explorer (used only for the Netherlands) match means from the public-use file for the remaining 30 countries. |
 | `check_nld_cycle1.py` | Check that no countries change cell if the Netherlands' Cycle 1 values are used. |
-| `compare_epl_versions.py` | Run typology using three variants of EPL: the revised version with values up to 2019 (used in the paper), the version downloaded in April 2026, again with values up to 2019, and the revised version with values up to 2023. Outputs results to `validation/epl_version_comparison.txt`. |
+| `compare_epl_versions.py` | Run typology using three variants of EPL: the revised version with 2019 values (used in the paper), the version downloaded in April 2026, again with 2019 values, and the revised version with 2023 values. Outputs results to `validation/epl_version_comparison.txt`. |
 | `text_statistics.py` | Outputs the values referred to in various points in the text, but not otherwise output by any script, namely: Abstract; 3.2; 5.1; 5.2; 6.1; Appendix A.1; footnote 1. In each case, the corresponding value in the paper is printed alongside. Runs using only data committed to the repository. |
 | `intro_retraining_rtm2022.py` | Calculate percentages cited in the Introduction. Requires downloaded microdata |
 | `utils.py` | Various definitions: directories, list of countries and their codes, functions to read data and set figure style |
@@ -151,7 +151,7 @@ I certify that the author(s) of the manuscript have legitimate access to and per
 Details of third-party data used to generate files in this repository, and terms of redistribution:
 
 - OECD: `oecd_epl_DSD_EPL-DF_EPL_all-versions_all-years_downloaded_2026-12-04.csv`, `oecd_epl_v4.csv` and `2022_RTM.xlsx` (and hence the values appearing in `epl_gap.csv`, `typology_positions.csv` and `appendix_country_scores.csv`). "Except where additional restrictions apply as stated above, you can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose, even for commercial use. You must give appropriate credit to the OECD by using the citation associated with the relevant Data, or, if no specific citation is available, you must cite the source information using the following format: OECD (year), (dataset name),(data source) DOI or URL (accessed on (date)). When sharing or licensing work created using the Data, you agree to include the same acknowledgment requirement in any sub-licenses that you grant, along with the requirement that any further sub-licensees do the same." https://www.oecd.org/en/about/terms-conditions.html, section 3, "Permitted Use", accessed 10 December 2026. All observations in `oecd_epl_DSD_EPL-DF_EPL_all-versions_all-years_downloaded_2026-12-04.csv` and `oecd_epl_v4.csv` are marked "Free (free for publication)".
-- PIAAC International Data Explorer: `piaac_ide_cycle2_workuse_accessed_2026-11-23.xls`, downloaded from https://piaacdataexplorer.oecd.org/ide/idepiaac/ (and hence the values for the Netherlands appearing in `task_profile.csv` and `typology_positions.csv`). As this is provided by the OECD, the same terms as above apply. There did not appear to be any NCES conditions of use applicable to users of the site, as of 4 December 2026.
+- PIAAC International Data Explorer: `piaac_ide_cycle2_workuse_accessed_2026-11-23.xls`, downloaded from https://piaacdataexplorer.oecd.org/ide/idepiaac/ (and hence the values for the Netherlands appearing in `task_profile.csv` and `typology_positions.csv`). As this is provided by the OECD, the same terms as above apply.
 - PIAAC public-use files (not included, but country-level means calculated from them appear in `task_profile.csv`, `task_profile_nld_cycle1.csv`, `typology_positions.csv`, `appendix_country_scores.csv` and `pca_aioe_validation.csv`). "Aggregated data may be included, provided that individual participants or schools’ responses cannot be identified." https://survey.oecd.org/index.php?r=survey/index&sid=424913&lang=en, accessed 10 December 2026.
 - Eurostat: `estat_lfsi_pt_a_en.csv` (source of temp_share, which appears in epl_gap.csv and typology_positions.csv); table lfsa_eisn2 (source of values in eurostat_emp_by_isco.csv and eurostat_emp_by_isco_gbr.csv, used by `03b_validate_aioe.py`; the complete table is not committed). "Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged." Data for countries outside the EU, EFTA and the official EU acceding and candidate countries may be reused only for non-commercial purposes. https://ec.europa.eu/eurostat/help/copyright-notice, accessed 10 December 2026.
 - US Bureau of Labor Statistics: `isco_soc_crosswalk.xls`. "You are free to use our public domain material without specific permission". https://www.bls.gov/opub/copyright-information.htm, accessed 10 December 2026.
@@ -176,6 +176,6 @@ All files downloaded are saved under data/raw, except the RTM microdata (saved u
 
 ## Licensing
 
-Scripts and `requirements.txt`: see `LICENSE-CODE` (MIT).
+Scripts, `requirements.txt` and `requirements-lock.txt`: see `LICENSE-CODE` (MIT).
 
 Paper, figures and other data files created by me: see `LICENSE-DATA-AND-PAPER` (CC-BY 4.0). Any values derived from third-party data, and any files containing them, remain subject to their original conditions of use.

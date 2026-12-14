@@ -18,7 +18,7 @@ data/raw/eurostat_lfsa_eisn2.csv
 data/processed/aioe_isco08.csv
 data/processed/aioe_isco08_2digit.csv
 
-# Created by scripts/utils.py; nothing is written to it
+# Created by scripts/utils.py; only 03b_validate_aioe.py --download writes to it
 output/
 
 # Written by scripts/compare_epl_versions.py

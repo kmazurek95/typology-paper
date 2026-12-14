@@ -2,8 +2,9 @@
 Axis 1 PCA fitted on the 29 typology countries (Appendix A.2)
 
 Script 02 fits the PCA on all 31 countries with PIAAC data, including Croatia
-and Singapore, which are not in the typology. The paper states: "fitting it on
-the 29 typology countries gives the same rounded values and no change of cell."
+and Singapore, which are not in the typology. Appendix A.2 of the paper
+states: "Fitting it on the 29 countries in the typology gives the same rounded
+values and moves no country to another cell."
 
 This script refits PC1 on the 29 countries with the same steps as script 02
 (country means standardised with the population SD; one component; oriented so

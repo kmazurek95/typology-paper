@@ -24,4 +24,4 @@ As described above, all of these files fall under terms prohibiting redistributi
 ## Files automatically downloaded
 
 - `AIOE_DataAppendix.xlsx`: AIOE scores calculated by Felten, Raj and Seamans (2021). Downloaded by `03_crosswalk_aioe.py` from https://github.com/AIOE-Data/AIOE at a specific commit. Not redistributed, as no license appears to apply.
-- `eurostat_lfsa_eisn2.csv`: number employed by ISCO occupation and NACE industry, about 18MB. Only downloaded if the flag `--download` is included when running `03b_validate_aioe.py`, which otherwise uses the committed file `data/processed/eurostat_emp_by_isco.csv`. It is downloaded directly from the Eurostat API.
+- `eurostat_lfsa_eisn2.csv`: number employed by ISCO occupation and NACE industry, about 18MB. Only downloaded if the flag `--download` is included when running `03b_validate_aioe.py`, which otherwise uses the committed files `data/processed/eurostat_emp_by_isco.csv` and `data/processed/eurostat_emp_by_isco_gbr.csv`. It is downloaded directly from the Eurostat API.
